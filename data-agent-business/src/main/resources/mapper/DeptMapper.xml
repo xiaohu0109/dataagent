@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alibaba.cloud.ai.dataagent.mapper.DeptMapper">
+
+    <!-- 分页查询部门列表，支持部门名称模糊查询和状态查询 -->
+    <select id="selectPageWithCondition" parameterType="com.alibaba.cloud.ai.dataagent.entity.Dept"
+            resultType="com.alibaba.cloud.ai.dataagent.entity.Dept">
+        SELECT dept_id, parent_id, ancestors, dept_name, order_num, manager, phone, email, status, del_flag, create_by, create_time, update_by, update_time
+        FROM sys_dept
+        <where>
+            <if test="deptName != null and deptName != ''">
+                AND dept_name LIKE CONCAT('%', #{deptName}, '%')
+            </if>
+            <if test="status != null and status != ''">
+                AND status = #{status}
+            </if>
+            AND del_flag = '0' <!-- 只查询未删除的记录 -->
+        </where>
+        ORDER BY order_num ASC, dept_id ASC
+    </select>
+    <select id="selectListAll" resultType="com.alibaba.cloud.ai.dataagent.entity.Dept">
+        SELECT dept_id, parent_id, ancestors, dept_name, order_num, manager
+             , phone, email, status, del_flag, create_by, create_time, update_by, update_time,dept_id
+        FROM sys_dept
+        where del_flag = 0
+    </select>
+    <select id="selectListByDepyIdAll" resultType="com.alibaba.cloud.ai.dataagent.entity.Dept">
+        SELECT dept_id, parent_id, ancestors, dept_name, order_num, manager
+             , phone, email, status, del_flag, create_by, create_time, update_by, update_time,dept_id
+        FROM sys_dept
+        where del_flag = 0
+        and dept_id = #{deptId}
+    </select>
+
+</mapper>

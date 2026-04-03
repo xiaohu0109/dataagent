@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.alibaba.cloud.ai.dataagent.mapper.RoleMapper">
+
+
+    <insert id="insertRoleUser">
+        insert into sys_user_role(user_id,role_id) values(#{userID},#{roleID})
+    </insert>
+
+    <select id="selectPageWithCondition" resultType="com.alibaba.cloud.ai.dataagent.entity.Role">
+        SELECT * FROM sys_role
+        <where>
+            <if test="roleName != null and roleName != ''">
+                AND role_name LIKE CONCAT('%', #{roleName}, '%')
+            </if>
+            and status = 1
+        </where>
+        ORDER BY id DESC
+    </select>
+</mapper>
